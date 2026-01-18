@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bangers", cursive;
+  --font-body: "Nunito", sans-serif;
+
+  --color-gary-gold: #ffd700;
+  --color-gary-purple: #9333ea;
+  --color-gary-pink: #ec4899;
+  --color-gary-blue: #3b82f6;
+}
+
+@keyframes rainbow {
+  0% { color: #ff0000; }
+  14% { color: #ff7f00; }
+  28% { color: #ffff00; }
+  42% { color: #00ff00; }
+  57% { color: #0000ff; }
+  71% { color: #4b0082; }
+  85% { color: #9400d3; }
+  100% { color: #ff0000; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--color-gary-gold),
+                0 0 40px var(--color-gary-purple),
+                0 0 60px var(--color-gary-pink);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--color-gary-gold),
+                0 0 80px var(--color-gary-purple),
+                0 0 120px var(--color-gary-pink);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+.animate-rainbow {
+  animation: rainbow 3s linear infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 1.5s ease-in-out infinite;
+}
+
+.text-gradient {
+  background: linear-gradient(
+    90deg,
+    var(--color-gary-gold),
+    var(--color-gary-pink),
+    var(--color-gary-purple),
+    var(--color-gary-blue),
+    var(--color-gary-gold)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-shift 3s linear infinite;
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
